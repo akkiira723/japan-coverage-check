@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan Coverage Check — 日本ストリートビュー撮影時期マップ</title>
+<meta name="description" content="日本の Google ストリートビューの撮影時期（季節・年・月）の地域分布を確認できる GeoGuessr 学習用マップ">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="map-wrap">
+    <div id="map"></div>
+    <div id="tooltip" hidden></div>
+    <div id="data-info">データ読み込み中…</div>
+    <div id="loading">データを読み込んでいます…</div>
+  </div>
+
+  <aside id="panel">
+    <h1>Japan Coverage Check</h1>
+    <p class="lead">ストリートビュー撮影時期の分布</p>
+
+    <section>
+      <h2>地域で絞る</h2>
+      <div class="seg" id="region-type">
+        <button data-v="all">全国</button>
+        <button data-v="pref">都道府県</button>
+        <button data-v="power">電力会社</button>
+      </div>
+      <div id="region-list"></div>
+    </section>
+
+    <section>
+      <h2>色分け</h2>
+      <div class="seg" id="dim">
+        <button data-v="season">季節</button>
+        <button data-v="year">年代</button>
+        <button data-v="month">月</button>
+        <button data-v="ym">年月</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>表示方法</h2>
+      <div class="seg" id="mode">
+        <button data-v="area">範囲</button>
+        <button data-v="points">地点</button>
+      </div>
+      <p class="hint" id="mode-hint"></p>
+    </section>
+
+    <section>
+      <div class="row">
+        <h2 id="cats-title">候補</h2>
+        <span class="mini">
+          <button id="cats-all">全選択</button>
+          <button id="cats-none">全解除</button>
+        </span>
+      </div>
+      <div id="cats"></div>
+    </section>
+
+    <section>
+      <h2>背景地図</h2>
+      <div class="seg" id="base">
+        <button data-v="dark">ダーク</button>
+        <button data-v="light">淡色</button>
+      </div>
+    </section>
+
+    <footer>
+      背景地図: <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a> ／
+      境界: 国土数値情報（行政区域）を加工 ／
+      電力会社エリアは<a href="https://s-mrt.jp/area" target="_blank" rel="noopener">こちら</a>を参考にした近似です。
+      <a href="https://github.com/akkiira723/japan-coverage-check" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+  </aside>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-contour@4"></script>
+<script src="app.js"></script>
+</body>
+</html>
