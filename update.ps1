@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   japan-seasons-tagged.json からサイトのデータを作り直して公開する。
 .EXAMPLE

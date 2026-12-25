@@ -207,7 +207,6 @@ def main():
     write_json(OUT / "meta.json", {
         "sourceCreatedAt": mtime.isoformat(timespec="seconds"),
         "sourceFile": src.name,
-        "builtAt": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "count": n,
         "seasons": SEASONS,
         "prefectures": PREF_NAMES,
